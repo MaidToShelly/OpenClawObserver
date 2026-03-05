@@ -114,6 +114,7 @@ const app = express();
 app.use(express.json());
 
 app.get("/healthz", (_req, res) => res.json({ ok: true }));
+app.get("/ping", (_req, res) => res.send("pong"));
 
 app.listen(PORT, () => {
   console.log(`openclaw-observer listening on :${PORT}`);
