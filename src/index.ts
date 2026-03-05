@@ -1,5 +1,7 @@
 import express, { Request, Response, NextFunction } from "express";
+import swaggerUi from "swagger-ui-express";
 import axios from "axios";
+import { openApiSpec } from "./openapi.js";
 import jwt from "jsonwebtoken";
 import { z } from "zod";
 import { Pool } from "pg";
@@ -113,8 +115,11 @@ async function hasPriorOutgoing(network: Network, address: string, beforeRound: 
 const app = express();
 app.use(express.json());
 
-app.get("/healthz", (_req, res) => res.json({ ok: true }));
+app.get("/health", (_req, res) => res.json({ ok: true }));
 app.get("/ping", (_req, res) => res.send("pong"));
+
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(openApiSpec));
+app.get("/api-docs/spec", (_req, res) => res.json(openApiSpec));
 
 app.listen(PORT, () => {
   console.log(`openclaw-observer listening on :${PORT}`);
